@@ -4,6 +4,9 @@ class MyStressTestUser(HttpUser):
     wait_time = between(1, 2)
 
     @task
-    def get_posts_users(self):
-        self.client.get("/posts")
-        self.client.get("/users")
+    def health_check(self):
+        self.client.get("/health")
+
+    @task(2)
+    def home(self):
+        self.client.get("/")

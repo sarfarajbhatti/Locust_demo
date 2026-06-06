@@ -1,12 +1,14 @@
-from locust import HttpUser,task,between
+from flask import Flask, jsonify
 
-class MyStressTestUser(HttpUser):
-    wait_time= between(1,2)
+app = Flask(__name__)
 
-    @task
-    def health_check(self):
-        self.client.get("/health")
-        
-    @task(2)
-    def home(self):
-        self.client.get("/")
+@app.route("/")
+def home():
+    return "Locust Demo Running"
+
+@app.route("/health")
+def health():
+    return jsonify({"status": "healthy"})
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
